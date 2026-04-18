@@ -4,6 +4,8 @@ Welcome to the UnifAI wiki.
 
 - [UnifAI on OpenClaw: World-Physics Integration Research Report (v1)](https://github.com/joustonhuang/unifai/wiki/UnifAI-on-OpenClaw%EF%BC%9AWorld-Physics-Integration-Research-Report-(v1))
 - [Project Context and Working Memory (2026-03 to 2026-04)](https://github.com/joustonhuang/unifai/wiki/Project-Context-and-Working-Memory-(2026-03-to-2026-04))
+- [Star Office UI Assessment for UnifAI](https://github.com/joustonhuang/unifai/wiki/Star-Office-UI-Assessment-for-UnifAI)
+- [MemPalace Assessment for UnifAI](https://github.com/joustonhuang/unifai/wiki/MemPalace-Assessment-for-UnifAI)
 
 ## Notes
 
