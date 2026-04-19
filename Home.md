@@ -7,6 +7,7 @@ Welcome to the UnifAI wiki.
 - [Star Office UI Assessment for UnifAI](https://github.com/joustonhuang/unifai/wiki/Star-Office-UI-Assessment-for-UnifAI)
 - [MemPalace Assessment for UnifAI](https://github.com/joustonhuang/unifai/wiki/MemPalace-Assessment-for-UnifAI)
 - [Observation, Constraint, and Execution: What Governance Means in UnifAI](https://github.com/joustonhuang/unifai/wiki/Observation,-Constraint,-and-Execution:-What-Governance-Means-in-UnifAI)
+- [SPOF, Arbitration, and Human Rollback Visibility in UnifAI](https://github.com/joustonhuang/unifai/wiki/SPOF,-Arbitration,-and-Human-Rollback-Visibility-in-UnifAI)
 
 ## Notes
 
