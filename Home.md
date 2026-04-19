@@ -8,6 +8,7 @@ Welcome to the UnifAI wiki.
 - [MemPalace Assessment for UnifAI](https://github.com/joustonhuang/unifai/wiki/MemPalace-Assessment-for-UnifAI)
 - [Observation, Constraint, and Execution: What Governance Means in UnifAI](https://github.com/joustonhuang/unifai/wiki/Observation,-Constraint,-and-Execution:-What-Governance-Means-in-UnifAI)
 - [SPOF, Arbitration, and Human Rollback Visibility in UnifAI](https://github.com/joustonhuang/unifai/wiki/SPOF,-Arbitration,-and-Human-Rollback-Visibility-in-UnifAI)
+- [First Principles, Anti-Averaging, and Authority in UnifAI](https://github.com/joustonhuang/unifai/wiki/First-Principles,-Anti-Averaging,-and-Authority-in-UnifAI)
 
 ## Notes
 
