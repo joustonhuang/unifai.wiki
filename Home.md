@@ -6,6 +6,7 @@ Welcome to the UnifAI wiki.
 - [Project Context and Working Memory (2026-03 to 2026-04)](https://github.com/joustonhuang/unifai/wiki/Project-Context-and-Working-Memory-(2026-03-to-2026-04))
 - [Star Office UI Assessment for UnifAI](https://github.com/joustonhuang/unifai/wiki/Star-Office-UI-Assessment-for-UnifAI)
 - [MemPalace Assessment for UnifAI](https://github.com/joustonhuang/unifai/wiki/MemPalace-Assessment-for-UnifAI)
+- [Observation, Constraint, and Execution: What Governance Means in UnifAI](https://github.com/joustonhuang/unifai/wiki/Observation,-Constraint,-and-Execution:-What-Governance-Means-in-UnifAI)
 
 ## Notes
 
