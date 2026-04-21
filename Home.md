@@ -9,6 +9,7 @@ Welcome to the UnifAI wiki.
 - [Observation, Constraint, and Execution: What Governance Means in UnifAI](https://github.com/joustonhuang/unifai/wiki/Observation,-Constraint,-and-Execution:-What-Governance-Means-in-UnifAI)
 - [SPOF, Arbitration, and Human Rollback Visibility in UnifAI](https://github.com/joustonhuang/unifai/wiki/SPOF,-Arbitration,-and-Human-Rollback-Visibility-in-UnifAI)
 - [First Principles, Anti-Averaging, and Authority in UnifAI](https://github.com/joustonhuang/unifai/wiki/First-Principles,-Anti-Averaging,-and-Authority-in-UnifAI)
+- [Stage 21 Custody Design: Bootstrap vs Activation](https://github.com/joustonhuang/unifai/wiki/Stage-21-Custody-Design:-Bootstrap-vs-Activation)
 
 ## Notes
 
