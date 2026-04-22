@@ -10,6 +10,7 @@ Welcome to the UnifAI wiki.
 - [SPOF, Arbitration, and Human Rollback Visibility in UnifAI](https://github.com/joustonhuang/unifai/wiki/SPOF,-Arbitration,-and-Human-Rollback-Visibility-in-UnifAI)
 - [First Principles, Anti-Averaging, and Authority in UnifAI](https://github.com/joustonhuang/unifai/wiki/First-Principles,-Anti-Averaging,-and-Authority-in-UnifAI)
 - [Stage 21 Custody Design: Bootstrap vs Activation](https://github.com/joustonhuang/unifai/wiki/Stage-21-Custody-Design:-Bootstrap-vs-Activation)
+- [Sandbox Removal Decision](https://github.com/joustonhuang/unifai/wiki/Sandbox-Removal-Decision)
 
 ## Notes
 
