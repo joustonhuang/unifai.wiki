@@ -1,172 +1,86 @@
 # Sandbox Removal Decision
 
-## Problem Statement
+## Core Principle — Governance over Isolation
 
-The earlier Docker-based sandbox approach created the appearance of isolation, but it did not provide the kind of control UnifAI actually needs.
+UnifAI does not depend on sandbox, containers, or nested virtualization for safety.
 
-Why it was insufficient:
+Isolation is assumed to be provided by the infrastructure layer, for example an OpenStack VM boundary.
 
-- Docker provided perceived isolation, not real governance control.
-- It could separate processes, but it could not enforce constitutional authority.
-- It did not own fuse authority, audit authority, or ledger authority.
-- It could not decide whether an action was legitimate, only whether a process was technically contained.
-- It created a false sense of safety by making packaging and isolation look like governance.
+Within UnifAI, safety is enforced through:
 
-This matters because UnifAI is not trying to solve only process separation. It is trying to solve governed execution.
+- **Supervisor** as final enforcement authority, including fuse / kill
+- **Keyman** as capability and secret control
+- **Neo** as parallel audit and anomaly detection
+- **Ledger system** as traceability and state tracking
 
-A container boundary can limit some blast radius, but it does not itself answer:
+This is the core model.
 
-- who is allowed to do what,
-- under what authority,
-- with what audit trail,
-- and with what kill or rollback path.
-
-That is why the Docker sandbox was insufficient as a design center.
-
-## Decision
-
-Docker sandboxing has been removed from the runtime design.
-
-The system now relies on governed enforcement through:
-
-- **Supervisor** as the world-physics enforcement boundary
-- **Neo** as audit and anomaly detection
-- **Keyman** as secret and permission gatekeeping
-- **Ledger and governance flow** as the authority structure for task state and legitimacy
-
-This is a deliberate architectural decision.
-
-The runtime model is no longer:
-
-- constitution → Docker world
-
-It is instead:
-
-- world physics → constitution → governed runtime world
-
-The important boundary is not “inside or outside a container.”
-The important boundary is whether execution is inside or outside governed authority.
-
-## Trade-offs
-
-This decision has real costs.
-
-### 1. No secondary containment layer
-
-Removing Docker means there is no longer a default secondary process-containment layer between the governed runtime and the host execution surface.
-
-That is a real reduction in defense-in-depth.
-
-### 2. Increased reliance on Supervisor
-
-The design now depends even more heavily on Supervisor as the single enforcement choke point.
-
-That increases SPOF pressure.
-If Supervisor is wrong, bypassed, or under-designed, there is less substrate-level cushioning underneath it.
-
-### 3. Future isolation work still remains necessary
-
-Removing Docker does **not** mean isolation stops mattering.
-It means container-per-agent isolation was the wrong model.
-
-The system will still need stronger scoped execution controls in the future, especially for risky task classes.
-
-### 4. Less comfort theater
-
-This decision removes a layer that looked reassuring in diagrams.
-That is a benefit in honesty, but a cost in presentation.
-The architecture now has to stand on its real enforcement story, not on container-shaped optics.
-
-## Future Direction
-
-Isolation is still part of the future, but not as one-agent-one-container.
-
-The direction is:
-
-- task-scoped isolation rather than agent-scoped isolation
-- capability-scoped execution limits rather than general sandbox branding
-- explicit enforcement paths tied to authority and audit, not packaging format
-
-Possible future execution models include:
-
-- VM-based isolation for higher-risk execution classes
-- microVM-based isolation where lightweight but real machine boundaries are needed
-- execution-scoped isolation units tied to task type, capability set, or sensitivity level
-
-The key point is that future isolation should be attached to **task and capability boundaries**, not to the fiction that each named agent must have its own container or VM.
+Safety comes from control, authority, and auditability, not from wrapping each agent in a sandbox.
 
 ## Digital Department Model
 
-A digital colleague in UnifAI is **not** a single agent.
+A digital colleague is not a single agent.
 
-It should be understood more like a **functional digital department**.
+It represents a functional department composed of multiple agents working in a shared runtime.
 
-### Core idea
+### Characteristics
 
-- one department ↔️ one digital system
-- not one person ↔️ one process
-- not one agent ↔️ one sandbox
-- not one agent ↔️ one VM
+- shared internal environment, not per-agent sandboxing
+- permission-controlled access to data and tools
+- separation through governance, not containers
 
-A department-level digital system may internally contain multiple workers, helpers, and task-specific execution units.
+### Roles within the department
 
-Examples include:
+- **Wilson**: intake and human interface
+- **Oracle**: structuring and planning
+- **Gaia**: orchestration and task dispatch
+- **JohnDoe**: execution workers
+- **Keyman**: secret and capability gatekeeper
+- **Neo**: audit layer
+- **Bill**: resource signal
+- **Supervisor**: final enforcement authority
 
-- persistent coordinating actors
-- temporary JohnDoe workers
-- audit and control functions
-- ledger-aware execution paths
+This means one digital system can contain multiple internal actors while still operating inside one governed environment.
 
-### Shared governed environment
-
-The department operates inside a **shared governed environment**.
-
-That environment may share:
-
-- internal data storage
-- task state
-- memory or ledger-linked context
-- permission-controlled resources
-- common tooling surfaces
-
-The separation model is therefore not based on wrapping each agent in its own container.
-It is based on governed access to shared resources.
-
-### Governance structure
-
-Inside this model:
-
-- **Keyman** governs secret access and permission gating
-- **Supervisor** governs execution authority and enforcement
-- **Neo** governs audit, anomaly detection, and trace scrutiny
-
-The department is therefore not held together by isolation wrappers.
-It is held together by authority structure, permission boundaries, and auditability.
-
-### Explicit clarification
-
-#### Not the model
+The architecture is therefore not:
 
 - one-agent-one-sandbox
 - one-agent-one-container
 - one-agent-one-VM
 
-#### The actual model
+It is instead:
 
-- shared governed environment
-- multiple internal workers under one functional system
-- separation via permissions, authority, audit, and governance flow
-- isolation applied later where justified by task/capability risk, not by agent naming
+- one functional department operating in a shared governed runtime
+- multiple agents with permission-controlled access
+- separation enforced by governance, roles, and authority
 
-## Bottom Line
+## Why Sandbox is Not Used
 
-We are not deleting history.
+Sandbox-based approaches were intentionally not adopted because:
 
-The Docker sandbox existed and mattered as an earlier stage of thinking.
-But it is no longer the right architectural center.
+- they provide isolation at the system level, not at the decision level
+- they do not prevent misuse of tools or data
+- they create false assumptions about safety
 
-The current design direction is more honest:
+UnifAI instead enforces:
 
-- governance is not containment theater
-- enforcement authority matters more than packaging style
-- digital colleagues are governed departments, not isolated single-agent boxes
+- capability-level control
+- auditability
+- immediate termination through fuse authority
+
+That is the actual safety model.
+
+## Design Decision
+
+UnifAI does not rely on container-based or per-agent isolation as its control model.
+
+The active control structure is:
+
+- Supervisor for enforcement
+- Keyman for permission and secret gating
+- Neo for audit scrutiny
+- Ledger flow for state, traceability, and legitimacy
+
+The system is governance-first.
+
+Control comes from authority, not containment.
